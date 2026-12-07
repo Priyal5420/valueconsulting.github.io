@@ -2451,47 +2451,33 @@ doc.rect(
 );
 
 
+function addLogoContained(img, x, y, maxW, maxH){
+  if (!img || !img.complete || !img.naturalWidth || !img.naturalHeight) return;
+  const scale = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
+  const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+  doc.addImage(img, "PNG", x + (maxW-w)/2, y + (maxH-h)/2, w, h);
+}
+
 try{
 
 
 if(valueLogo && valueLogo.complete){
 
-doc.addImage(
-valueLogo,
-"PNG",
-10,
-7,
-32,
-32
-);
+addLogoContained(valueLogo, 10, 7, 32, 32);
 
 }
 
 
 if(zedLogo && zedLogo.complete){
 
-doc.addImage(
-zedLogo,
-"PNG",
-145,
-8,
-25,
-27
-);
+addLogoContained(zedLogo, 145, 8, 25, 27);
 
 }
 
 
 if(msmeLogo && msmeLogo.complete){
 
-doc.addImage(
-msmeLogo,
-"PNG",
-170,
-7,
-34,
-29
-);
+addLogoContained(msmeLogo, 170, 7, 34, 29);
 
 }
 
