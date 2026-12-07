@@ -1485,6 +1485,8 @@ Select the certification level, MSME category and applicant category.
 <div class="calc-box">
 
 <div class="selection-grid">
+<div class="input-group"><label for="companyName">Company / Unit Name</label><input id="companyName" maxlength="100" required placeholder="Enter company name" style="width:100%;padding:13px;border:1px solid #ccc;border-radius:6px;font-size:15px"></div>
+<div class="input-group" style="grid-column:span 2"><label>Is your manufacturing unit located in Gujarat?</label><div style="display:flex;gap:24px;padding:10px 0"><label><input type="radio" name="gujarat" value="yes"> Yes</label><label><input type="radio" name="gujarat" value="no"> No</label></div></div>
 
 
 <div class="input-group">
@@ -1615,7 +1617,7 @@ ZED Quotation
 
 <p>
 
-Fee & Subsidy Summary
+<span id="preparedFor"></span><br>Fee & Subsidy Summary
 
 </p>
 
@@ -1632,16 +1634,16 @@ Fee & Subsidy Summary
 <tfoot><tr><td>Total</td><td id="projectTotal"></td><td id="centralSubsidy"></td><td id="balance"></td></tr></tfoot></table>
 <div hidden><span id="certBaseAmount"></span><span id="certGST"></span><span id="certNetPayable"></span><span id="handholdingBaseAmount"></span><span id="handholdingGST"></span><span id="handholdingNetPayable"></span></div>
 <h3 class="summary-title">2. Payment Schedule</h3><div class="summary-table">
-<div class="result-row"><span>Certification Fee</span><strong id="scheduleCert"></strong></div>
 <div class="result-row"><span>1st Installment (40%)</span><strong id="m1"></strong></div>
 <div class="result-row"><span>2nd Installment (30%)</span><strong id="m2"></strong></div>
 <div class="result-row"><span>3rd Installment (30%)</span><strong id="m3"></strong></div>
+<div class="result-row"><span>Certification Fee</span><strong id="scheduleCert"></strong></div>
 <div class="result-row total"><span>Total Payment (Including GST)</span><strong id="scheduleTotal"></strong></div></div>
 <h3 class="summary-title">3. State Government Subsidy &amp; Final Cost</h3><div class="summary-table">
 <div class="result-row"><span>Total Payment by Client</span><strong id="paymentTotal"></strong></div>
-<div class="result-row"><span>Eligible State Government Subsidy<br><small>Receivable after successful ZED certification, subject to approval</small></span><strong id="stateSubsidy"></strong></div>
+<div class="result-row" id="stateRow"><span>Eligible Gujarat State Government Subsidy<br><small>Receivable after successful ZED certification, subject to approval</small></span><strong id="stateSubsidy"></strong></div>
 <div class="result-row final"><span>Final Effective Cost</span><strong id="clientContribution"></strong></div></div>
-<p class="quote-note">State Government subsidy is claimable after successful completion of ZED certification, subject to applicable scheme guidelines, eligibility and government approval.</p>
+<p class="quote-note" id="stateNote">State Government subsidy is claimable after successful completion of ZED certification, subject to applicable scheme guidelines, eligibility and government approval.</p>
 <button
 id="pdfButton"
 class="btn btn-dark"
@@ -1853,7 +1855,18 @@ return "- " + money2(value);
 
 /* CALCULATOR */
 
+let quoteSnapshot = null;
+function quoteInputs(){return JSON.stringify([document.getElementById("companyName").value.trim(),document.querySelector('input[name="gujarat"]:checked')?.value, ...["level","msme","applicant"].map(id=>document.getElementById(id).value)]);}
 function calculateZED(){
+const companyName=document.getElementById("companyName").value.trim();
+const locationChoice=document.querySelector('input[name="gujarat"]:checked');
+if(!companyName || !locationChoice){alert("Please enter company name and select Yes or No for Gujarat.");return;}
+const isGujarat=locationChoice.value==="yes";
+quoteSnapshot=quoteInputs();
+document.getElementById("preparedFor").textContent="Prepared for: "+companyName;
+document.getElementById("stateRow").style.display=isGujarat?"":"none";
+document.getElementById("stateNote").textContent=isGujarat?"Gujarat State Government subsidy is claimable after successful ZED certification, subject to scheme guidelines, eligibility and approval.":"State subsidy is not included. Other state schemes are currently not configured.";
+
 
 
 const level =
@@ -2027,9 +2040,7 @@ centralSubsidy;
 
 const stateSubsidy =
 
-(balance / 1.18)
-*
-0.50;
+isGujarat ? (balance / 1.18) * 0.50 : 0;
 
 
 const clientContribution =
@@ -2290,6 +2301,10 @@ return value;
 /* DOWNLOAD PDF */
 
 async function downloadPDF(){
+if(!quoteSnapshot || quoteSnapshot!==quoteInputs()){alert("Please calculate the quotation again after entering or changing details.");return;}
+const companyName=document.getElementById("companyName").value.trim();
+const isGujarat=document.querySelector('input[name="gujarat"]:checked').value==="yes";
+
 
 
 if(
@@ -2950,7 +2965,10 @@ y +=
 
 /* SINGLE PAGE QUOTATION */
 addPDFHeader();
-y = 79;
+y = 77;
+doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(20,20,20);
+const companyLines=doc.splitTextToSize("Prepared for: "+companyName,184);
+doc.text(companyLines,15,y);y+=companyLines.length*4+3;
 sectionTitle("1. Fee Structure");
 const cols = [18, 99, 149, 196];
 function feeLine(values, bold, fill){
@@ -2965,18 +2983,18 @@ feeLine(["Handholding",...['handholdingFee','handholdingSubsidyAmount','handhold
 feeLine(["Total",...['projectTotal','centralSubsidy','balance'].map(pdfMoneyText)],true,[255,249,191]);
 y+=4;
 sectionTitle("2. Payment Schedule");
-pdfRow("Certification Fee",pdfMoneyText("certPayable"),false,false);
 pdfRow("1st Installment - 40%",pdfMoneyText("m1"),false,false);
 pdfRow("2nd Installment - 30%",pdfMoneyText("m2"),false,false);
 pdfRow("3rd Installment - 30%",pdfMoneyText("m3"),false,false);
+pdfRow("Certification Fee",pdfMoneyText("certPayable"),false,false);
 pdfRow("Total Payment (Including GST)",pdfMoneyText("balance"),true,false);
 y+=4;
 sectionTitle("3. State Government Subsidy & Final Cost");
 pdfRow("Total Payment by Client",pdfMoneyText("balance"),false,false);
-subsidyRow("Eligible State Government Subsidy","After successful ZED certification, subject to approval",pdfMoneyText("stateSubsidy"));
+if(isGujarat) subsidyRow("Eligible Gujarat State Government Subsidy","After successful ZED certification, subject to approval",pdfMoneyText("stateSubsidy"));
 pdfRow("Final Effective Cost",pdfMoneyText("clientContribution"),false,true);
 doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(70,70,70);
-doc.text(doc.splitTextToSize("State Government subsidy is claimable after successful completion of ZED " + levelText + " Certification, subject to applicable scheme guidelines, eligibility and government approval.",184),15,y+1);
+doc.text(doc.splitTextToSize(isGujarat ? "Gujarat State Government subsidy is claimable after successful completion of ZED " + levelText + " Certification, subject to applicable scheme guidelines, eligibility and government approval." : "State subsidy is not included. Other state schemes are currently not configured.",184),15,y+1);
 doc.setTextColor(20,20,20);doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.text("VALUE CONSULTING",13,282);
 doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.text("+91 98240 99027 | 92136 99027 | value.zedmsme@gmail.com",13,288);
 
@@ -2984,7 +3002,7 @@ doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.text("+91 98240 99027
 
 const filename =
 
-"Value-Consulting-ZED-"
+(companyName.replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-+|-+$/g,"") || "Company") + "-ZED-"
 
 +
 
