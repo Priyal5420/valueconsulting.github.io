@@ -1664,11 +1664,11 @@ ZED Quotation
 <div class="result-row"><span>3rd Installment (30%)</span><strong id="m3"></strong></div>
 <div class="result-row"><span>Certification Fee</span><strong id="scheduleCert"></strong></div>
 <div class="result-row total"><span>Total Payment (Including GST)</span><strong id="scheduleTotal"></strong></div></div>
-<h3 class="summary-title">3. State Government Subsidy &amp; Final Cost</h3><div class="summary-table">
+<div id="stateSection"><h3 class="summary-title">3. State Government Subsidy &amp; Final Cost</h3><div class="summary-table">
 <div class="result-row"><span>Total Payment by Client</span><strong id="paymentTotal"></strong></div>
 <div class="result-row" id="stateRow"><span>Eligible Gujarat State Government Subsidy<br><small>Receivable after successful ZED certification, subject to approval</small></span><strong id="stateSubsidy"></strong></div>
 <div class="result-row final"><span>Final Effective Cost</span><strong id="clientContribution"></strong></div></div>
-<p class="quote-note" id="stateNote">State Government subsidy is claimable after successful completion of ZED certification, subject to applicable scheme guidelines, eligibility and government approval.</p>
+<p class="quote-note" id="stateNote">State Government subsidy is claimable after successful completion of ZED certification, subject to applicable scheme guidelines, eligibility and government approval.</p></div>
 <button
 id="pdfButton"
 class="btn btn-dark"
@@ -1893,8 +1893,8 @@ if(!companyName || !locationChoice){alert("Please enter company name and select 
 const isGujarat=locationChoice.value==="yes";
 quoteSnapshot=quoteInputs();
 document.getElementById("preparedFor").textContent="Name of MSME: "+companyName;
-document.getElementById("stateRow").style.display=isGujarat?"":"none";
-document.getElementById("stateNote").textContent=isGujarat?"Gujarat State Government subsidy is claimable after successful ZED certification, subject to scheme guidelines, eligibility and approval.":"State subsidy is not included. Other state schemes are currently not configured.";
+document.getElementById("stateSection").style.display=isGujarat?"":"none";
+document.getElementById("stateNote").textContent="Gujarat State Government subsidy is claimable after successful ZED certification, subject to scheme guidelines, eligibility and approval.";
 
 
 
@@ -3002,14 +3002,16 @@ pdfRow("1st Installment - 40%",pdfMoneyText("m1"),false,false);
 pdfRow("2nd Installment - 30%",pdfMoneyText("m2"),false,false);
 pdfRow("3rd Installment - 30%",pdfMoneyText("m3"),false,false);
 pdfRow("Certification Fee",pdfMoneyText("certPayable"),false,false);
-pdfRow("Total Payment (Including GST)",pdfMoneyText("balance"),true,false);
+pdfRow("Total Payment (Including GST)",pdfMoneyText("balance"),true,!isGujarat);
+if(isGujarat){
 y+=4;
 sectionTitle("3. State Government Subsidy & Final Cost");
 pdfRow("Total Payment by Client",pdfMoneyText("balance"),false,false);
 if(isGujarat) subsidyRow("Eligible Gujarat State Government Subsidy","After successful ZED certification, subject to approval",pdfMoneyText("stateSubsidy"));
 pdfRow("Final Effective Cost",pdfMoneyText("clientContribution"),false,true);
 doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(70,70,70);
-doc.text(doc.splitTextToSize(isGujarat ? "Gujarat State Government subsidy is claimable after successful completion of ZED " + levelText + " Certification, subject to applicable scheme guidelines, eligibility and government approval." : "State subsidy is not included. Other state schemes are currently not configured.",184),15,y+1);
+doc.text(doc.splitTextToSize("Gujarat State Government subsidy is claimable after successful completion of ZED " + levelText + " Certification, subject to applicable scheme guidelines, eligibility and government approval.",184),15,y+1);
+}
 doc.setTextColor(20,20,20);doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.text("VALUE CONSULTING",13,282);
 doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.text("+91 98240 99027 | 92136 99027 | value.zedmsme@gmail.com",13,288);
 
