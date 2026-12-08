@@ -818,6 +818,21 @@ footer strong{
 
 }
 
+
+/* Premium yellow motion layer — quotation logic unchanged */
+html{scroll-padding-top:110px} .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 92% 35%,#fff0a0 0,transparent 58%),linear-gradient(120deg,#fff 55%,#fff9d0 100%)}
+.hero-grid{position:relative;z-index:1}.hero-card{position:relative;border:1px solid #e9d46b;box-shadow:0 22px 55px #8a71001c;animation:vcFloat 6s ease-in-out infinite}.hero-card:before{content:'';position:absolute;inset:-15px;border:1px dashed #d9b900;border-radius:25px;pointer-events:none;opacity:.55}.vc-orbit{position:absolute;width:340px;height:340px;right:5%;top:8%;border:1px solid #e3c638;border-radius:50%;animation:vcOrbit 24s linear infinite;pointer-events:none}.vc-orbit:after{content:'';position:absolute;top:25px;left:55px;width:12px;height:12px;border-radius:50%;background:#e6bd00;box-shadow:0 0 18px #e6bd00}.vc-hero-mark{display:flex;align-items:center;gap:14px;margin-bottom:18px}.vc-hero-mark img{width:100px;height:64px;object-fit:contain}.vc-hero-mark span{font-size:11px;letter-spacing:1.5px;font-weight:700;color:#665500}.vc-ticker{background:#ffda00;overflow:hidden;padding:13px 0;font-weight:700;font-size:13px;letter-spacing:1px}.vc-track{display:flex;width:max-content;animation:vcTicker 32s linear infinite}.vc-track span{white-space:nowrap;padding-right:36px}.vc-ticker:hover .vc-track,.vc-ticker:focus-within .vc-track,.vc-ticker.vc-paused .vc-track{animation-play-state:paused}.vc-ticker button{background:#171717;color:white;border:0;padding:5px 12px;margin:6px 16px 0;border-radius:5px;cursor:pointer}.card,.certificate-card,.btn{transition:transform .25s ease,box-shadow .25s ease}.card:hover,.certificate-card:hover{transform:translateY(-6px);box-shadow:0 14px 35px #b69b0022}.btn:hover{transform:translateY(-2px)}.vc-dock{position:fixed;right:20px;bottom:20px;z-index:1100;display:flex;gap:10px;align-items:center}.vc-dock a{display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:40px;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 6px 24px #0002}.vc-dock svg{width:22px;height:22px}.vc-quote{background:#ffda00;color:#171717}.vc-wa{background:#187b43;color:white}.vc-reveal{animation:vcEnter .65s ease both} @keyframes vcEnter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@keyframes vcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes vcOrbit{to{transform:rotate(360deg)}}@keyframes vcTicker{to{transform:translateX(-50%)}}body{padding-bottom:85px}@media(max-width:900px){.hero{min-height:auto}.vc-orbit{width:220px;height:220px;right:8%;top:40%}.vc-dock{right:12px;bottom:12px}.vc-dock a{padding:10px 13px;font-size:12px}.hero-card{animation:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vc-track,.vc-orbit,.hero-card,.vc-reveal{animation:none!important}.card,.certificate-card,.btn{transition:none!important}}@media print{.vc-dock,.vc-ticker,.vc-orbit{display:none!important}}
+
+
+/* Services and certification journey motion */
+#services .card{position:relative;background:linear-gradient(135deg,#fff 65%,#fff9d7);border:1px solid #e8e8e8;border-top:4px solid #ffda00;animation:vcServiceFloat 6s ease-in-out infinite}
+#services .card:nth-child(2n){animation-delay:-2s}#services .card:nth-child(3n){animation-delay:-4s}#services .card:hover{animation-play-state:paused;border-color:#d8b800;box-shadow:0 12px 30px #d8b80033}
+@keyframes vcServiceFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.vc-service-banner{margin-top:30px;padding:18px;text-align:center;font-weight:700;border-radius:10px;background:linear-gradient(110deg,#ffda00 35%,#fff5a5 50%,#ffda00 65%);background-size:250% 100%;animation:vcBannerShine 7s linear infinite}
+@keyframes vcBannerShine{from{background-position:150% 0}to{background-position:-100% 0}}
+#zed{background:linear-gradient(135deg,#fff,#fffbea)}#zed .zed-box{box-shadow:0 8px 24px #00000009;transition:transform .3s}#zed .zed-box:hover{transform:translateY(-5px)}
+.process-section{background:#171717;color:#fff}.process-section .section-title h2{color:#fff}.process-section .timeline{position:relative;display:flex;flex-direction:column;max-width:780px;margin:auto;gap:18px}.process-section .timeline:before,.process-section .timeline:after{content:'';position:absolute;left:22px;top:20px;bottom:20px;width:2px;background:#64551c}.process-section .timeline:after{background:linear-gradient(transparent,#ffda00,transparent);height:65px;bottom:auto;animation:vcJourneyFlow 4s linear infinite}.process-section .step{position:relative;z-index:1;display:grid;grid-template-columns:45px 1fr;column-gap:20px;align-items:center;text-align:left;background:transparent;box-shadow:none;padding:0}.process-section .step-number{grid-row:1/3;margin:0;color:#171717;animation:vcJourneyGlow 4s ease-in-out infinite}.process-section .step h3,.process-section .step p{grid-column:2;background:#252525;margin:0;padding:12px 18px;color:#fff}.process-section .step h3{border-radius:10px 10px 0 0;padding-bottom:4px}.process-section .step p{border-radius:0 0 10px 10px;color:#ccc;padding-top:4px}.process-section .step:nth-child(2) .step-number{animation-delay:1s}.process-section .step:nth-child(3) .step-number{animation-delay:2s}.process-section .step:nth-child(4) .step-number{animation-delay:3s}@keyframes vcJourneyFlow{from{top:0}to{top:calc(100% - 65px)}}@keyframes vcJourneyGlow{0%,100%{box-shadow:0 0 0 0 #ffda0000}50%{box-shadow:0 0 0 7px #ffda0033}}
+@media(prefers-reduced-motion:reduce){#services .card,.vc-service-banner,.process-section .timeline:after,.process-section .step-number{animation:none!important}} 
 </style>
 
 </head>
@@ -873,6 +888,7 @@ footer strong{
 <!-- HOME -->
 
 <section class="hero" id="home">
+<div class="vc-orbit" aria-hidden="true"></div>
 
 <div class="container hero-grid">
 
@@ -912,6 +928,7 @@ ZED Quotation
 
 <div class="hero-card">
 
+<div class="vc-hero-mark"><img src="zed-logo.png" alt="ZED logo"><span>MSME GROWTH PARTNER</span></div>
 <h3>Our Key Expertise</h3>
 
 <div>✓ MSME Sustainable ZED Certification</div>
@@ -922,7 +939,8 @@ ZED Quotation
 
 <div>✓ ESG & Sustainability</div>
 
-<div>✓ EcoVadis & TfS</div>
+<div>✓ EcoVadis Sustainability Assessment</div>
+<div>✓ Together for Sustainability (TfS)</div>
 
 <div>✓ Auditing & Training</div>
 
@@ -933,6 +951,7 @@ ZED Quotation
 </section>
 
 
+<div class="vc-ticker" aria-label="Consulting services"><div class="vc-track"><span>ZED CERTIFICATION　 ◆　 ISO CERTIFICATION　 ◆　 MSME LEAN　 ◆　 SUBSIDY ASSISTANCE　 ◆　 ESG &amp; SUSTAINABILITY　 ◆　 ECOVADIS ASSESSMENT　 ◆　 TfS AUDIT SUPPORT　 ◆　</span><span aria-hidden="true">ZED CERTIFICATION　 ◆　 ISO CERTIFICATION　 ◆　 MSME LEAN　 ◆　 SUBSIDY ASSISTANCE　 ◆　 ESG &amp; SUSTAINABILITY　 ◆　 ECOVADIS ASSESSMENT　 ◆　 TfS AUDIT SUPPORT　 ◆　</span></div><button type="button" id="vc-pause" aria-pressed="false">Pause motion</button></div>
 <!-- STATS -->
 
 <section class="stats">
@@ -1071,8 +1090,13 @@ Professional consultancy support across quality, sustainability, management syst
 </div>
 
 <div class="card">
-<h3>⭐ EcoVadis & TfS</h3>
-<p>Assessment preparation, documentation, evidence development and advisory support.</p>
+<h3>⭐ EcoVadis Assessment &amp; Consultancy</h3>
+<p>Sustainability assessment preparation, ESG documentation, scorecard improvement and medal readiness support.</p>
+</div>
+
+<div class="card">
+<h3>🌐 Together for Sustainability (TfS)</h3>
+<p>Supplier sustainability assessment, audit preparation, compliance documentation and corrective action support.</p>
 </div>
 
 <div class="card">
@@ -1082,6 +1106,7 @@ Professional consultancy support across quality, sustainability, management syst
 
 </div>
 
+<div class="vc-service-banner">One Partner. Multiple Business Solutions.</div>
 </div>
 
 </section>
@@ -1722,7 +1747,11 @@ ISO Management Systems
 </div>
 
 <div class="contact-item">
-EcoVadis & TfS
+EcoVadis Sustainability Assessment
+</div>
+
+<div class="contact-item">
+Together for Sustainability (TfS)
 </div>
 
 <div class="contact-item">
@@ -3032,6 +3061,10 @@ new Date().getFullYear();
 </script>
 
 
+<div class="vc-dock"><a class="vc-quote" href="#quotation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2"/></svg>Get Quotation</a><a class="vc-wa" href="https://wa.me/919213699027" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Value Consulting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1-4a9 9 0 1 1 4 4z"/><path d="M9 8c-2 2 3 7 5 6l2-1"/></svg>WhatsApp</a></div>
+<script>
+(function(){const b=document.getElementById('vc-pause');b.addEventListener('click',()=>{const paused=b.closest('.vc-ticker').classList.toggle('vc-paused');b.setAttribute('aria-pressed',String(paused));b.textContent=paused?'Resume motion':'Pause motion';});if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vc-reveal');observer.unobserve(e.target);}});},{threshold:.15});document.querySelectorAll('.section-title,.card,.certificate-card').forEach(el=>observer.observe(el));})();
+</script>
 </body>
 
 </html>
