@@ -1863,7 +1863,7 @@ const locationChoice=document.querySelector('input[name="gujarat"]:checked');
 if(!companyName || !locationChoice){alert("Please enter company name and select Yes or No for Gujarat.");return;}
 const isGujarat=locationChoice.value==="yes";
 quoteSnapshot=quoteInputs();
-document.getElementById("preparedFor").textContent="Prepared for: "+companyName;
+document.getElementById("preparedFor").textContent="Name of MSME: "+companyName;
 document.getElementById("stateRow").style.display=isGujarat?"":"none";
 document.getElementById("stateNote").textContent=isGujarat?"Gujarat State Government subsidy is claimable after successful ZED certification, subject to scheme guidelines, eligibility and approval.":"State subsidy is not included. Other state schemes are currently not configured.";
 
@@ -2953,7 +2953,7 @@ y +=
 addPDFHeader();
 y = 77;
 doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(20,20,20);
-const companyLines=doc.splitTextToSize("Prepared for: "+companyName,184);
+const companyLines=doc.splitTextToSize("Name of MSME: "+companyName,184);
 doc.text(companyLines,15,y);y+=companyLines.length*4+3;
 sectionTitle("1. Fee Structure");
 const cols = [18, 99, 149, 196];
